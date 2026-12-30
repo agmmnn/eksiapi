@@ -9,6 +9,7 @@
   <a href="https://pypi.org/project/eksiapi/"><img alt="Python requirement" src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fpypi.org%2Fpypi%2Feksiapi%2Fjson&amp;query=%24.info.requires_python&amp;style=flat-square&amp;logo=python&amp;logoColor=white&amp;label=Python&amp;color=3776AB"></a>
   <a href="./docs/mcp.md"><img alt="MCP stdio server" src="https://img.shields.io/badge/MCP-stdio-7C3AED?style=flat-square"></a>
   <a href="https://github.com/agmmnn/eksiapi/actions/workflows/ci.yml"><img alt="Tests" src="https://img.shields.io/github/actions/workflow/status/agmmnn/eksiapi/ci.yml?branch=master&amp;style=flat-square&amp;logo=github&amp;logoColor=white&amp;label=tests"></a>
+  <a href="./CHANGELOG.md"><img alt="Changelog" src="https://img.shields.io/badge/Changelog-1.6.0-2EA44F?style=flat-square"></a>
   <a href="https://documenter.getpostman.com/view/24047519/2sBY4VLJ35"><img alt="Postman collection" src="https://img.shields.io/badge/Postman-collection-FF6C37?style=flat-square&amp;logo=postman&amp;logoColor=white"></a>
 </p>
 
