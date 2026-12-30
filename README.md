@@ -23,15 +23,15 @@
 
 ## 🚀 Quick start
 
-Install the library:
+Install globally with MCP support:
 
 ```bash
-pip install eksiapi
+uv tool install "eksiapi[mcp]"
 # or
-uv add eksiapi
+pip install "eksiapi[mcp]"
 ```
 
-Read entry number 1:
+Or read entry number 1 with the Python SDK (for library usage, install `eksiapi` in your project):
 
 ```python
 from eksiapi import EksiClient
