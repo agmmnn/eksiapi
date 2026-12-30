@@ -2,7 +2,7 @@
 Ekşi Sözlük Api-Secret generation, reversed from the Android application.
 
 Plaintext format (confirmed by Frida hook on Cipher.doFinal):
-  {randomHex}-{APP_UUID}-{len^2}-{adjustedTime}-{dayOff}-{hourOff}-{minOff}-eksisozluk-android/144-{clientSecret}
+  {randomHex}-{APP_UUID}-{len^2}-{adjustedTime}-{dayOff}-{hourOff}-{minOff}-eksisozluk-android/150-{clientSecret}
 
 Where:
   randomHex    = random lowercase hex, length in [40, 80]
@@ -39,7 +39,7 @@ _RSA_PUBKEY_B64 = (
 
 # ── App constants (from _.sf fields) ─────────────────────────────────────────
 APP_UUID = "c8ecd738-dc33-45a4-a977-ae8e2a51c644"  # _.sf.a
-APP_VERSION = "eksisozluk-android/144"
+APP_VERSION = "eksisozluk-android/150"
 HEX_MIN = 40
 HEX_MAX = 80
 DAY_MAX = 5000
@@ -55,7 +55,7 @@ def generate_api_secret(
     server_time_ms: int,
     client_secret: str,
     *,
-    app_build: int = 144,
+    app_build: int = 150,
 ) -> str:
     """
     Reproduces _.x60.g(_.qw.e(client_secret, _.Qy.k(server_time_ms))).

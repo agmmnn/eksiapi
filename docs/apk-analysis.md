@@ -1,36 +1,41 @@
-# Ekşi Sözlük Android 2.4.10 API analizi
+# Ekşi Sözlük Android 2.5.2 API analizi
 
-Bu belge `other/ekşi+sözlük_2.4.10.apk` dosyasının statik analiz kaydıdır. APK SHA-256 değeri `5216b33c593f0acad2af1f7eaf0fedbbca8d8605eec2d8cfffa103967fc6187f`, `versionName=2.4.10`, `versionCode=144`, target/compile SDK 36 ve analiz aracı JADX 1.5.5'tir. Tekrar üretmek için:
+Bu belge `other/ek-i-s-zl-k-2-5-2.apk` dosyasının statik analiz kaydıdır. APK SHA-256 değeri `ad72b05e3ae6f227e44083aed15a4420ef27e1ae9bb3f0676eee7ac90ff0c6f9`, `versionName=2.5.2`, `versionCode=150`, target/compile SDK 36 ve analiz aracı JADX 1.5.7'dir. 2.4.10 ile farkların ayrıntılı karşılaştırması `other/apk-2.5.2-comparison.md` içinde; eski sürüm çıktıları `other/jadx-2.4.10/`, yeni sürüm çıktıları `other/jadx-2.5.2/` altındadır. Tekrar üretmek için:
 
 ```console
-python scripts/analyze_apk.py other/ekşi+sözlük_2.4.10.apk
+python scripts/analyze_apk.py other/ek-i-s-zl-k-2-5-2.apk
 ```
 
-JADX bazı üçüncü taraf/obfuscation sınıflarında 97 decompile uyarısı verdi. Retrofit arayüzü, istek modelleri ve aşağıdaki çağrı noktaları okunabildi; uyarılar bu bulguları etkilemedi. Dinamik trafik gözlemi hesapta gerçek değişiklik yaratacağı için otomatik yapılmadı. `tests/test_live_contract.py` yalnız açık opt-in ile güvenli okuma sözleşmesini sınar.
+JADX 92 decompile uyarısı verdi. Retrofit arayüzü, istek modelleri, auth sabitleri ve aşağıdaki çağrı noktaları okunabildi; uyarılar bu bulguları etkilemedi. Dinamik trafik gözlemi hesapta gerçek değişiklik yaratacağı için otomatik yapılmadı. `tests/test_live_contract.py` yalnız açık opt-in ile güvenli okuma sözleşmesini sınar.
 
 ## Retrofit eşlemesi
 
-| Obfuscated annotation | Anlamı |
+| Obfuscated annotation (2.5.2) | Anlamı |
 |---|---|
-| `InterfaceC3267zw` | GET |
-| `InterfaceC2918uO` | POST |
-| `InterfaceC0370Fs` | form-urlencoded |
-| `InterfaceC0494Hq` | field map |
-| `InterfaceC0368Fq` | field |
-| `InterfaceC1646a9` | JSON body |
-| `InterfaceC0909OR` | query |
-| `InterfaceC2982vP` | path |
+| `InterfaceC3375zx` | GET |
+| `AP` | POST |
+| `InterfaceC0233Ct` | form-urlencoded |
+| `InterfaceC0205Br` | field map |
+| `InterfaceC3363zr` | field |
+| `US` | query |
+| `AQ` | path |
+| `InterfaceC1618hz` | header |
+| `U8` | JSON body |
+| `InterfaceC2726tL` | multipart |
+| `InterfaceC3123xQ` | part map |
+| `InterfaceC3025wQ` | part |
+| `InterfaceC2543rY` | JSON alanı (`value`, `alternate`) |
 
-Ana Retrofit arayüzü `other/jadx-2.4.10/sources/p000_/InterfaceC1374fn.java` içinde 100'den fazla deklarasyon içeriyor. Araştırma kapsamındaki doğrulanmış uçlar aşağıdadır.
+Ana Retrofit arayüzü `other/jadx-2.5.2/sources/p000_/InterfaceC0798Yn.java` içinde 165 HTTP metodu içeriyor. Araştırma kapsamındaki doğrulanmış uçlar aşağıdadır.
 
 ## Hesap eylemleri ve risk sınıfları
 
 | İşlem | HTTP uç / gövde | İstemci metodu | MCP riski |
 |---|---|---|---|
-| entry oluştur | `POST v2/entry/add`, `Title`, `Content` | `create_entry` | kritik, yayın öncesi insan onayı |
+| entry oluştur | `POST v2/entry/add`, `Title`, `Content`; dönüş `GenericResponse<Long>` | `create_entry` | kritik, yayın öncesi insan onayı |
 | entry düzenle | `POST v2/entry/edit`, `Title=""`, `Id`, `Content` | `edit_entry` | kritik/destructive |
 | entry sil | `POST v2/entry/delete`, `Id` | `delete_entry` | kritik/destructive |
-| favori / kaldır | `POST /v2/entry/favorite|unfavorite`, `Id` | `favorite_entry`, `unfavorite_entry` | orta |
+| favori / kaldır | `POST v2/entry/favorite|unfavorite`, `Id` | `favorite_entry`, `unfavorite_entry` | orta |
 | oy / oyu kaldır | `POST v2/entry/vote`, `Id`, `Rate=1|-1`; `vote/remove` | `vote_entry`, `remove_entry_vote` | orta |
 | başlık takip / bırak | `POST v2/topic/follow|unfollow`, `Id` | `follow_topic`, `unfollow_topic` | orta |
 | kullanıcı engelle / aç | `POST v2/user/block|unblock`, `nick` | `block_user`, `unblock_user` | yüksek |
@@ -42,6 +47,12 @@ Ana Retrofit arayüzü `other/jadx-2.4.10/sources/p000_/InterfaceC1374fn.java` i
 | okundu işaretle | `POST v2/message/markread/nick`, `nick` | `mark_message_thread_read` | düşük yazma |
 | taslak kaydet / sil | `POST v2/topic/savedraft|deletedraft`, `Title`, opsiyonel `Content` | `save_draft`, `delete_draft` | orta/yüksek |
 | düzenlenebilir içerik | `GET v2/entry/edit/{entryId}` | `editable_entry` | hassas okuma |
+| destek kategorileri | `GET v2/support/categories?scope=c|m|g` | yeni (`P1`) | düşük okuma |
+| destek onayı | `GET v2/support/confirm?token=` | yeni (`P2`, token tüketir) | yüksek |
+| içerik/iletişim şikâyeti | `POST v2/support/complaint|contact`, multipart + `files` | yeni (`P2`) | kritik, dış iletişim/dosya yükleme |
+| mesaj şikâyeti | `POST v2/support/messagecomplaint|archivedmessagecomplaint`, JSON `ReasonId`, `MessageIds` | yeni (`P2`) | yüksek |
+| şikâyet tekrar gönder | `POST v2/support/resend`, JSON `ContentType`, `Email`, `TargetId` | yeni (`P2`) | yüksek |
+| mesaj dizisi sabitle | `POST v2/message/thread/pin|unpin`, JSON `ThreadId` | yeni (`P2`) | orta |
 
 Ek olarak SDK; yorumlar, entry beğeni/favori listeleri, takipçi/takip listeleri, rozetler, görseller, buddy/block/mute listeleri, sabitlenmiş entry, index-title block, push tercihleri, mesaj arşivleme/silme batch modelleri ve profil biyografisini kapsar. Hesap kapatma, ödeme, MFA ve sosyal hesap bağlama uçları geri döndürülmesi zor etkileri ve ek güvenlik sözleşmeleri nedeniyle yüksek seviye SDK/MCP yüzeyine kasıtlı olarak açılmamıştır.
 
@@ -50,6 +61,12 @@ Ek olarak SDK; yorumlar, entry beğeni/favori listeleri, takipçi/takip listeler
 - `v2/message/deleteprocessthread`: JSON `ThreadIdList` öğeleri `{ThreadId, MaxMessageId}`.
 - `v2/message/archiveprocessthread`: aynı thread tanımlayıcı modeli.
 - `v2/message/deleteprocessarchive`: JSON `ArchiveIdList` öğeleri `{ArchiveId}`.
+
+## 2.5.2 model değişiklikleri
+
+- `MessageResponseData` yeni `IsPinned` ve `StatusBadge` alanlarına sahip.
+- `ClientInfoResponseData` yeni `signalRVersion` alanına sahip (alternatif JSON adı `SignalRVersion`); değer 1 ise legacy SignalR, varsayılan 2 ise `v2/chat/` tabanlı yeni CoreSignalR bağlantısı seçiliyor.
+- `v2/user/{username}/images` yolu çift slash hatasından arındırıldı; `v2/message/reportmessages` ve `v2/message/reportarchivedmessages` kaldırılıp destek şikâyet uçlarına taşındı.
 
 ## Güvenlik kararı
 

@@ -3,12 +3,16 @@
 from __future__ import annotations
 
 import argparse
+import math
 from collections.abc import Callable, Mapping, Sequence
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 from typing import Any
-from zoneinfo import ZoneInfo
 
 from eksiapi.client import EksiClient
+
+# Türkiye uses a permanent UTC+03:00 offset (no DST). Avoid zoneinfo/tzdata
+# because Windows installations often do not ship the IANA timezone database.
+_ISTANBUL = timezone(timedelta(hours=3), name="Europe/Istanbul")
 
 
 def _mapping(value: Any) -> Mapping[str, Any]:
@@ -56,10 +60,13 @@ def _channel_summary(value: Any) -> str:
 
 def _time_summary(value: Any) -> str:
     try:
-        return datetime.fromtimestamp(
-            float(value) / 1000, ZoneInfo("Europe/Istanbul")
-        ).strftime("%d.%m.%Y %H:%M")
-    except (TypeError, ValueError, OSError):
+        timestamp_ms = float(value)
+        if not math.isfinite(timestamp_ms):
+            return _clip(value)
+        return datetime.fromtimestamp(timestamp_ms / 1000, _ISTANBUL).strftime(
+            "%d.%m.%Y %H:%M"
+        )
+    except (TypeError, ValueError, OSError, OverflowError):
         return _clip(value)
 
 
@@ -77,8 +84,8 @@ def main(argv: Sequence[str] | None = None) -> int:
     args = parser.parse_args(argv)
     if args.entry_id < 1:
         parser.error("--entry-id must be greater than zero")
-    if args.timeout <= 0:
-        parser.error("--timeout must be greater than zero")
+    if not math.isfinite(args.timeout) or args.timeout <= 0:
+        parser.error("--timeout must be a finite number greater than zero")
 
     try:
         client = EksiClient.anonymous(timeout=args.timeout, raw_response=False)

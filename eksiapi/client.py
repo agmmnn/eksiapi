@@ -47,8 +47,11 @@ BUILD = DEFAULT_FINGERPRINT.build
 AuditSink = Callable[[AuditEvent], None]
 
 
-def _required_text(value: str, label: str, *, maximum: int) -> str:
-    value = value.strip()
+def _required_text(value: str, label: str, *, maximum: int, strip: bool = True) -> str:
+    if not isinstance(value, str):
+        raise TypeError(f"{label} must be a string")
+    if strip:
+        value = value.strip()
     if not value:
         raise ValueError(f"{label} cannot be empty")
     if len(value) > maximum:
@@ -57,6 +60,8 @@ def _required_text(value: str, label: str, *, maximum: int) -> str:
 
 
 def _positive(value: int, label: str) -> int:
+    if isinstance(value, bool) or not isinstance(value, int):
+        raise TypeError(f"{label} must be an integer")
     if value <= 0:
         raise ValueError(f"{label} must be greater than zero")
     return value
@@ -242,7 +247,7 @@ class EksiClient:
     def login(self, username: str, password: str) -> dict[str, Any]:
         """Authenticate using the Android password grant and retain refresh metadata."""
         username = _required_text(username, "username", maximum=100)
-        password = _required_text(password, "password", maximum=500)
+        password = _required_text(password, "password", maximum=500, strip=False)
         self.authenticate_anonymous()
 
         login_secret = str(uuid.uuid4())
@@ -470,11 +475,15 @@ class EksiClient:
 
     def user_entries(self, nick: str, page: int = 1) -> Any:
         nick = quote(_required_text(nick, "nick", maximum=60), safe="")
-        return self._get(f"/v2/user/{nick}/entries", params={"p": page})
+        return self._get(
+            f"/v2/user/{nick}/entries", params={"p": _positive(page, "page")}
+        )
 
     def user_favorites(self, nick: str, page: int = 1) -> Any:
         nick = quote(_required_text(nick, "nick", maximum=60), safe="")
-        return self._get(f"/v2/user/{nick}/favorites", params={"p": page})
+        return self._get(
+            f"/v2/user/{nick}/favorites", params={"p": _positive(page, "page")}
+        )
 
     def page(self, payload: Any, *, page: int = 1) -> Page[Any]:
         return Page.from_payload(payload, page=page)
@@ -512,13 +521,13 @@ class EksiClient:
     def popular(self, page: int = 1, channel_filters: list[str] | None = None) -> Any:
         return self._post(
             "/v2/index/popular/",
-            params={"p": page},
+            params={"p": _positive(page, "page")},
             json_body={"Filters": channel_filters or []},
             retryable=True,
         )
 
     def today(self, page: int = 1) -> Any:
-        return self._get("/v2/index/today", params={"p": page})
+        return self._get("/v2/index/today", params={"p": _positive(page, "page")})
 
     def agenda(self, page: int = 1) -> Any:
         """Return the account-only olay/agenda feed."""
@@ -616,7 +625,10 @@ class EksiClient:
         return self._get("/v2/notification/notificationcount")
 
     def notifications(self, page: int = 1) -> Any:
-        return self._get("/v2/notification/lastnotifications", params={"page": page})
+        return self._get(
+            "/v2/notification/lastnotifications",
+            params={"page": _positive(page, "page")},
+        )
 
     def unread_topic_count(self) -> Any:
         return self._get("/v2/topic/unreadtopiccount")
@@ -626,7 +638,10 @@ class EksiClient:
 
     def message_thread(self, nick: str, page: int = 1) -> Any:
         nick = quote(_required_text(nick, "nick", maximum=60), safe="")
-        return self._get(f"/v2/message/thread/Nick/{nick}", params={"p": page})
+        return self._get(
+            f"/v2/message/thread/Nick/{nick}",
+            params={"p": _positive(page, "page")},
+        )
 
     def archived_message_thread(self, nick: str, page: int = 1) -> Any:
         nick = quote(_required_text(nick, "nick", maximum=60), safe="")
@@ -688,9 +703,8 @@ class EksiClient:
 
     def user_images(self, nick: str, page: int = 1) -> Any:
         nick = quote(_required_text(nick, "nick", maximum=60), safe="")
-        # The double slash is present in the APK 2.4.10 Retrofit contract.
         return self._get(
-            f"/v2/user/{nick}//images", params={"p": _positive(page, "page")}
+            f"/v2/user/{nick}/images", params={"p": _positive(page, "page")}
         )
 
     def _user_paged_collection(self, nick: str, collection: str, page: int) -> Any:
@@ -758,7 +772,7 @@ class EksiClient:
         return self._get("/v2/pushnotification/getpreferences")
 
     def trash(self, page: int = 1) -> Any:
-        return self._get("/v2/trash", params={"p": page})
+        return self._get("/v2/trash", params={"p": _positive(page, "page")})
 
     def server_time(self) -> Any:
         return self._get("/v2/clientsettings/time")

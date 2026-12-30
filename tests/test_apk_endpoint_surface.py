@@ -52,7 +52,7 @@ def test_sync_apk_read_surface_builds_requests() -> None:
     assert calls[0][1].endswith("/v2/comment/list/7/")
     assert calls[0][2]["params"] == {"page": 2, "size": 5}
     assert "%2F" in calls[5][1]
-    assert calls[8][1].endswith("/v2/user/a%2Fb//images")
+    assert calls[8][1].endswith("/v2/user/a%2Fb/images")
     assert calls[-1][0] == "POST"
     assert calls[-1][2]["data"] == {"Nick": "a/b", "MarkRead": False}
 

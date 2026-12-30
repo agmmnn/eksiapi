@@ -4,7 +4,24 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [1.6.0] - 2026-12-30
+
+### Changed
+
+- 📱 Android parmak izi 2.5.2 / build 150'ye güncellendi (`Version`, `Build`, `User-Agent` ve `Api-Secret`).
+- 🖼️ Kullanıcı görselleri ucu 2.5.2 sözleşmesine uygun tek slashlı `/v2/user/{nick}/images` yoluna taşındı.
+- 📚 OpenAPI, Postman scriptleri ve dokümantasyon 2.5.2 sürüm bilgileri ve `entry/add` yanıt notuyla güncellendi.
+- ⚙️ Sayfalama parametreleri, metin/sayı doğrulamaları ve login şifre boşlukları sync/async istemcilerde tutarlı hale getirildi.
+
+### Fixed
+
+- 🪟 `eksiapi health` sunucu zamanı satırı Windows'ta `tzdata` eksikliğinde hata vermiyor; Türkiye saati sabit UTC+3 ofsetiyle platformdan bağımsız biçimlendiriliyor.
+- 🛡️ Retry-After, rate-limit header'ları, MCP throttle/TTL ve preview token değerleri NaN/sonsuz/geçersiz girdilere karşı sağlamlaştırıldı.
+- 🧹 MCP preview deposu süresi dolmuş token'ları düzenli temizliyor; kapatılan servis istemcisi güvenli biçimde temizleniyor.
+
+### Added
+
+- 🧪 Edge-case, büyük payload, sayfalama ve prefix preview performans testleri ile `scripts/benchmark.py` eklendi.
 
 ## [1.5.0] - 2026-08-07
 
@@ -94,7 +111,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - Python 3.10–3.14 CI, coverage gate, clean wheel installation checks, and linting.
 - Trusted Publishing workflows for TestPyPI and PyPI, artifact attestations, and GitHub Releases.
 
-[Unreleased]: https://github.com/agmmnn/eksiapi/compare/v1.5.0...HEAD
+[Unreleased]: https://github.com/agmmnn/eksiapi/compare/v1.6.0...HEAD
+[1.6.0]: https://github.com/agmmnn/eksiapi/compare/v1.5.0...v1.6.0
 [1.5.0]: https://github.com/agmmnn/eksiapi/compare/v1.4.0...v1.5.0
 [1.4.0]: https://github.com/agmmnn/eksiapi/compare/v1.3.0...v1.4.0
 [1.3.0]: https://github.com/agmmnn/eksiapi/compare/v1.2.0...v1.3.0

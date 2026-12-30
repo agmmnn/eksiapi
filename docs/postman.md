@@ -26,9 +26,9 @@ The generated collection performs the reverse-engineered RSA authentication flow
 6. Confirm that the response is `200 OK` and Local Vault contains `eksi-bearer-token`, `eksi-client-secret`, `eksi-client-unique-id` and `eksi-token-expires-at`.
 7. Send a public request such as `Feeds / Today`. The collection pre-request script loads the bearer token and Client-Secret from Local Vault automatically.
 
-The collection also overrides Postman's default `PostmanRuntime` user agent with `eksisozluk-android/144`. The mobile API rejects anonymous authentication when the mobile user agent is missing.
+The collection also overrides Postman's default `PostmanRuntime` user agent with `eksisozluk-android/150`. The mobile API rejects anonymous authentication when the mobile user agent is missing.
 
-If anonymous authentication returns `500`, open the Postman Console with `⌘ Option C` on macOS or `Ctrl Alt C` on Windows and Linux. Verify that the outgoing request uses `User-Agent: eksisozluk-android/144`; `PostmanRuntime/2.2.1` is rejected by the mobile API.
+If anonymous authentication returns `500`, open the Postman Console with `⌘ Option C` on macOS or `Ctrl Alt C` on Windows and Linux. Verify that the outgoing request uses `User-Agent: eksisozluk-android/150`; `PostmanRuntime/2.2.1` is rejected by the mobile API.
 
 For account login, create `eksi-username` and `eksi-password` secrets in Postman Local Vault, then send `Authentication / Login with account`. Use `Authentication / Refresh session` when the account token expires.
 

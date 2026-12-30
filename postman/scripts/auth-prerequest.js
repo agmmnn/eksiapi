@@ -2,7 +2,7 @@ const AUTH_ANONYMOUS = "Get anonymous bearer token";
 const AUTH_LOGIN = "Login with account";
 const AUTH_REFRESH = "Refresh session";
 const BASE_URL = pm.variables.get("baseUrl") || "https://api.eksisozluk.com";
-const USER_AGENT = "eksisozluk-android/144";
+const USER_AGENT = "eksisozluk-android/150";
 let forgeLibrary;
 const PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----
 MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4cNO1MGajB7fTxuZ1bC+
@@ -55,7 +55,7 @@ function generateApiSecret(serverTime, clientSecret) {
     const minuteOffset = randomInteger(1, 10000);
     const hexLength = randomInteger(40, 80);
     const adjustedTime = serverTime - dayOffset * 86400000 - hourOffset * 3600000 - minuteOffset * 60000;
-    const plaintext = `${randomHex(hexLength)}-c8ecd738-dc33-45a4-a977-ae8e2a51c644-${hexLength * hexLength}-${adjustedTime}-${dayOffset}-${hourOffset}-${minuteOffset}-eksisozluk-android/144-${clientSecret}`;
+    const plaintext = `${randomHex(hexLength)}-c8ecd738-dc33-45a4-a977-ae8e2a51c644-${hexLength * hexLength}-${adjustedTime}-${dayOffset}-${hourOffset}-${minuteOffset}-eksisozluk-android/150-${clientSecret}`;
     const publicKey = forge.pki.publicKeyFromPem(PUBLIC_KEY);
     const encrypted = publicKey.encrypt(forge.util.encodeUtf8(plaintext), "RSAES-PKCS1-V1_5");
     return forge.util.encode64(encrypted);
@@ -65,7 +65,7 @@ async function getServerTime() {
     const response = await pm.sendRequest({
         url: `${BASE_URL}/v2/clientsettings/time`,
         method: "GET",
-        header: {Accept: "application/json", "User-Agent": "eksisozluk-android/144"},
+        header: {Accept: "application/json", "User-Agent": "eksisozluk-android/150"},
     });
     if (response.code < 200 || response.code >= 300) {
         throw new Error(`Server time request failed with HTTP ${response.code}.`);
@@ -102,15 +102,15 @@ async function issueAnonymousToken(clientUniqueId) {
             Accept: "application/json",
             "Content-Type": "application/x-www-form-urlencoded",
             "Client-Secret": clientSecret,
-            "User-Agent": "eksisozluk-android/144",
+            "User-Agent": "eksisozluk-android/150",
         },
         body: {
             mode: "urlencoded",
             urlencoded: [
                 {key: "DeviceModel", value: "Google sdk_gphone_x86_64"},
                 {key: "Platform", value: "g"},
-                {key: "Version", value: "2.4.10"},
-                {key: "Build", value: "144"},
+                {key: "Version", value: "2.5.2"},
+                {key: "Build", value: "150"},
                 {key: "Api-Secret", value: apiSecret},
                 {key: "Client-Secret", value: clientSecret},
                 {key: "ClientUniqueId", value: clientUniqueId},

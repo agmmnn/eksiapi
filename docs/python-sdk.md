@@ -171,7 +171,7 @@ result = eksi.create_entry("başlık", "entry içeriği")
 
 Implemented actions cover entries, comments, reactions, topic/user state, messages, drafts, preferences, message archives, profile state and trash. Writes are never retried automatically. Pass `audit_sink=` to receive secret-free `AuditEvent` records.
 
-The app's `POST /v2/entry/add` response confirms success but does not reliably return the new entry ID.
+The Android 2.5.2 Retrofit contract models `POST /v2/entry/add` as `GenericResponse<Long>`; when present, the response's `Data` field contains the new entry ID. Live server behavior should still be verified before relying on it unconditionally.
 
 ## Transport and diagnostics
 

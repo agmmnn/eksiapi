@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import email.utils
+import math
 import random
 import time
 from collections.abc import Mapping
@@ -31,15 +32,20 @@ class RetryPolicy:
     retry_statuses: tuple[int, ...] = (408, 425, 502, 503, 504)
 
     def __post_init__(self) -> None:
-        if self.max_attempts < 1:
+        if isinstance(self.max_attempts, bool) or self.max_attempts < 1:
             raise ValueError("max_attempts must be at least one")
+        if not math.isfinite(self.backoff_factor) or not math.isfinite(
+            self.max_backoff
+        ):
+            raise ValueError("retry backoff values must be finite")
         if self.backoff_factor < 0 or self.max_backoff < 0:
             raise ValueError("retry backoff values cannot be negative")
 
     def delay(self, attempt: int, retry_after: float | None = None) -> float:
-        if retry_after is not None:
+        if retry_after is not None and math.isfinite(retry_after):
             return min(max(retry_after, 0.0), self.max_backoff)
-        base = min(self.backoff_factor * (2 ** max(attempt - 1, 0)), self.max_backoff)
+        exponent = min(max(attempt - 1, 0), 60)
+        base = min(self.backoff_factor * (2**exponent), self.max_backoff)
         return random.uniform(base * 0.5, base) if base else 0.0
 
 
@@ -60,20 +66,32 @@ def retry_after_seconds(headers: Mapping[str, Any]) -> float | None:
     if value is None:
         return None
     try:
-        return max(float(value), 0.0)
+        seconds = float(value)
     except ValueError:
         try:
             parsed = email.utils.parsedate_to_datetime(value)
-        except (TypeError, ValueError):
+        except (TypeError, ValueError, OverflowError):
+            return None
+        if parsed is None:
             return None
         if parsed.tzinfo is None:
             parsed = parsed.replace(tzinfo=timezone.utc)
-        return max((parsed - datetime.now(timezone.utc)).total_seconds(), 0.0)
+        try:
+            seconds = (parsed - datetime.now(timezone.utc)).total_seconds()
+        except (OverflowError, OSError, ValueError):
+            return None
+    if not math.isfinite(seconds):
+        return None
+    return max(seconds, 0.0)
 
 
 def request_id_from_headers(headers: Mapping[str, Any]) -> str | None:
     for key, value in headers.items():
-        if str(key).lower() in {"x-request-id", "request-id", "traceparent"}:
+        if (
+            value is not None
+            and str(value)
+            and str(key).lower() in {"x-request-id", "request-id", "traceparent"}
+        ):
             return str(value)[:200]
     return None
 
@@ -82,7 +100,10 @@ def decode_response(response: Any) -> tuple[dict[str, Any], RateLimitInfo, str |
     headers = response_headers(response)
     rate_limit = RateLimitInfo.from_headers(headers)
     request_id = request_id_from_headers(headers)
-    status = int(getattr(response, "status_code", 0))
+    try:
+        status = int(getattr(response, "status_code", 0))
+    except (TypeError, ValueError):
+        status = 0
     kwargs = {"status_code": status, "request_id": request_id}
     if status in {401, 403}:
         raise EksiAuthenticationError(

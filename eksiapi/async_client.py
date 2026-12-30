@@ -196,7 +196,7 @@ class AsyncEksiClient:
 
     async def login(self, username: str, password: str) -> dict[str, Any]:
         username = _required_text(username, "username", maximum=100)
-        password = _required_text(password, "password", maximum=500)
+        password = _required_text(password, "password", maximum=500, strip=False)
         await self.authenticate_anonymous()
         login_secret = str(uuid.uuid4())
         body = self._auth_form(await self._get_server_time(), login_secret)
@@ -420,11 +420,15 @@ class AsyncEksiClient:
 
     async def user_entries(self, nick: str, page: int = 1) -> Any:
         nick = quote(_required_text(nick, "nick", maximum=60), safe="")
-        return await self._get(f"/v2/user/{nick}/entries", params={"p": page})
+        return await self._get(
+            f"/v2/user/{nick}/entries", params={"p": _positive(page, "page")}
+        )
 
     async def user_favorites(self, nick: str, page: int = 1) -> Any:
         nick = quote(_required_text(nick, "nick", maximum=60), safe="")
-        return await self._get(f"/v2/user/{nick}/favorites", params={"p": page})
+        return await self._get(
+            f"/v2/user/{nick}/favorites", params={"p": _positive(page, "page")}
+        )
 
     def page(self, payload: Any, *, page: int = 1) -> Page[Any]:
         """Create a typed page view from an async client's response payload."""
@@ -468,13 +472,13 @@ class AsyncEksiClient:
     ) -> Any:
         return await self._post(
             "/v2/index/popular/",
-            params={"p": page},
+            params={"p": _positive(page, "page")},
             json_body={"Filters": channel_filters or []},
             retryable=True,
         )
 
     async def today(self, page: int = 1) -> Any:
-        return await self._get("/v2/index/today", params={"p": page})
+        return await self._get("/v2/index/today", params={"p": _positive(page, "page")})
 
     async def agenda(self, page: int = 1) -> Any:
         """Return the account-only olay/agenda feed."""
@@ -573,7 +577,8 @@ class AsyncEksiClient:
 
     async def notifications(self, page: int = 1) -> Any:
         return await self._get(
-            "/v2/notification/lastnotifications", params={"page": page}
+            "/v2/notification/lastnotifications",
+            params={"page": _positive(page, "page")},
         )
 
     async def unread_topic_count(self) -> Any:
@@ -584,7 +589,10 @@ class AsyncEksiClient:
 
     async def message_thread(self, nick: str, page: int = 1) -> Any:
         nick = quote(_required_text(nick, "nick", maximum=60), safe="")
-        return await self._get(f"/v2/message/thread/Nick/{nick}", params={"p": page})
+        return await self._get(
+            f"/v2/message/thread/Nick/{nick}",
+            params={"p": _positive(page, "page")},
+        )
 
     async def archived_message_thread(self, nick: str, page: int = 1) -> Any:
         nick = quote(_required_text(nick, "nick", maximum=60), safe="")
@@ -651,7 +659,7 @@ class AsyncEksiClient:
     async def user_images(self, nick: str, page: int = 1) -> Any:
         nick = quote(_required_text(nick, "nick", maximum=60), safe="")
         return await self._get(
-            f"/v2/user/{nick}//images", params={"p": _positive(page, "page")}
+            f"/v2/user/{nick}/images", params={"p": _positive(page, "page")}
         )
 
     async def _user_paged_collection(
@@ -729,7 +737,7 @@ class AsyncEksiClient:
         return await self._get("/v2/pushnotification/getpreferences")
 
     async def trash(self, page: int = 1) -> Any:
-        return await self._get("/v2/trash", params={"p": page})
+        return await self._get("/v2/trash", params={"p": _positive(page, "page")})
 
     async def server_time(self) -> Any:
         return await self._get("/v2/clientsettings/time")

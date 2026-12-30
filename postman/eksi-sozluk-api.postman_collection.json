@@ -134,12 +134,12 @@
                 },
                 {
                   "key": "Version",
-                  "value": "2.4.10",
+                  "value": "2.5.2",
                   "type": "text"
                 },
                 {
                   "key": "Build",
-                  "value": "144",
+                  "value": "150",
                   "type": "text"
                 },
                 {
@@ -214,12 +214,12 @@
                     },
                     {
                       "key": "Version",
-                      "value": "2.4.10",
+                      "value": "2.5.2",
                       "type": "text"
                     },
                     {
                       "key": "Build",
-                      "value": "144",
+                      "value": "150",
                       "type": "text"
                     },
                     {
@@ -302,12 +302,12 @@
                     },
                     {
                       "key": "Version",
-                      "value": "2.4.10",
+                      "value": "2.5.2",
                       "type": "text"
                     },
                     {
                       "key": "Build",
-                      "value": "144",
+                      "value": "150",
                       "type": "text"
                     },
                     {
@@ -399,12 +399,12 @@
                 },
                 {
                   "key": "Version",
-                  "value": "2.4.10",
+                  "value": "2.5.2",
                   "type": "text"
                 },
                 {
                   "key": "Build",
-                  "value": "144",
+                  "value": "150",
                   "type": "text"
                 },
                 {
@@ -499,12 +499,12 @@
                     },
                     {
                       "key": "Version",
-                      "value": "2.4.10",
+                      "value": "2.5.2",
                       "type": "text"
                     },
                     {
                       "key": "Build",
-                      "value": "144",
+                      "value": "150",
                       "type": "text"
                     },
                     {
@@ -600,12 +600,12 @@
                     },
                     {
                       "key": "Version",
-                      "value": "2.4.10",
+                      "value": "2.5.2",
                       "type": "text"
                     },
                     {
                       "key": "Build",
-                      "value": "144",
+                      "value": "150",
                       "type": "text"
                     },
                     {
@@ -701,12 +701,12 @@
                     },
                     {
                       "key": "Version",
-                      "value": "2.4.10",
+                      "value": "2.5.2",
                       "type": "text"
                     },
                     {
                       "key": "Build",
-                      "value": "144",
+                      "value": "150",
                       "type": "text"
                     },
                     {
@@ -802,12 +802,12 @@
                     },
                     {
                       "key": "Version",
-                      "value": "2.4.10",
+                      "value": "2.5.2",
                       "type": "text"
                     },
                     {
                       "key": "Build",
-                      "value": "144",
+                      "value": "150",
                       "type": "text"
                     },
                     {
@@ -923,12 +923,12 @@
                 },
                 {
                   "key": "Version",
-                  "value": "2.4.10",
+                  "value": "2.5.2",
                   "type": "text"
                 },
                 {
                   "key": "Build",
-                  "value": "144",
+                  "value": "150",
                   "type": "text"
                 },
                 {
@@ -1018,12 +1018,12 @@
                     },
                     {
                       "key": "Version",
-                      "value": "2.4.10",
+                      "value": "2.5.2",
                       "type": "text"
                     },
                     {
                       "key": "Build",
-                      "value": "144",
+                      "value": "150",
                       "type": "text"
                     },
                     {
@@ -1114,12 +1114,12 @@
                     },
                     {
                       "key": "Version",
-                      "value": "2.4.10",
+                      "value": "2.5.2",
                       "type": "text"
                     },
                     {
                       "key": "Build",
-                      "value": "144",
+                      "value": "150",
                       "type": "text"
                     },
                     {
@@ -1210,12 +1210,12 @@
                     },
                     {
                       "key": "Version",
-                      "value": "2.4.10",
+                      "value": "2.5.2",
                       "type": "text"
                     },
                     {
                       "key": "Build",
-                      "value": "144",
+                      "value": "150",
                       "type": "text"
                     },
                     {
@@ -1306,12 +1306,12 @@
                     },
                     {
                       "key": "Version",
-                      "value": "2.4.10",
+                      "value": "2.5.2",
                       "type": "text"
                     },
                     {
                       "key": "Build",
-                      "value": "144",
+                      "value": "150",
                       "type": "text"
                     },
                     {
@@ -2574,7 +2574,7 @@
           "request": {
             "name": "Read the offline debe feed",
             "description": {
-              "content": "Read the offline debe feed. An anonymous or account bearer token and the Client-Secret header are required.",
+              "content": "Read the offline debe feed. An anonymous or account bearer token and the Client-Secret header are required. Android 2.5.2 also supports the optional fromDate query parameter (yyyy-MM-dd).",
               "type": "text/plain"
             },
             "url": {
@@ -3697,7 +3697,7 @@
               "variable": [
                 {
                   "type": "any",
-                  "value": "6532",
+                  "value": "6719",
                   "key": "topicId",
                   "disabled": false,
                   "description": {
@@ -3769,7 +3769,7 @@
                         "type": "text/plain"
                       },
                       "type": "any",
-                      "value": "6532",
+                      "value": "6719",
                       "key": "topicId"
                     },
                     {
@@ -3846,7 +3846,7 @@
                         "type": "text/plain"
                       },
                       "type": "any",
-                      "value": "6532",
+                      "value": "6719",
                       "key": "topicId"
                     },
                     {
@@ -3923,7 +3923,7 @@
                         "type": "text/plain"
                       },
                       "type": "any",
-                      "value": "6532",
+                      "value": "6719",
                       "key": "topicId"
                     },
                     {
@@ -6573,7 +6573,7 @@
           "request": {
             "name": "Publish a new entry",
             "description": {
-              "content": "Publish a new entry. A logged-in account bearer token and the Client-Secret header are required. This operation changes account state and must not be retried automatically.",
+              "content": "Publish a new entry. A logged-in account bearer token and the Client-Secret header are required. This operation changes account state and must not be retried automatically. In Android 2.5.2 the response uses a GenericResponse<Long> envelope; when present, Data contains the new entry ID.",
               "type": "text/plain"
             },
             "url": {
@@ -13750,7 +13750,7 @@
           "request": {
             "name": "List images posted by a user",
             "description": {
-              "content": "The double slash matches the Android 2.4.10 Retrofit contract. An anonymous or account bearer token and the Client-Secret header are required.",
+              "content": "List images posted by a user. Android 2.5.2 uses a single slash in the images path. An anonymous or account bearer token and the Client-Secret header are required.",
               "type": "text/plain"
             },
             "url": {
@@ -13758,7 +13758,6 @@
                 "v2",
                 "user",
                 ":nick",
-                "",
                 "images"
               ],
               "host": [
@@ -13816,7 +13815,6 @@
                     "v2",
                     "user",
                     ":nick",
-                    "",
                     "images"
                   ],
                   "host": [
@@ -13884,7 +13882,6 @@
                     "v2",
                     "user",
                     ":nick",
-                    "",
                     "images"
                   ],
                   "host": [
@@ -13952,7 +13949,6 @@
                     "v2",
                     "user",
                     ":nick",
-                    "",
                     "images"
                   ],
                   "host": [
@@ -14020,7 +14016,6 @@
                     "v2",
                     "user",
                     ":nick",
-                    "",
                     "images"
                   ],
                   "host": [
@@ -30655,7 +30650,7 @@
           "const AUTH_LOGIN = \"Login with account\";",
           "const AUTH_REFRESH = \"Refresh session\";",
           "const BASE_URL = pm.variables.get(\"baseUrl\") || \"https://api.eksisozluk.com\";",
-          "const USER_AGENT = \"eksisozluk-android/144\";",
+          "const USER_AGENT = \"eksisozluk-android/150\";",
           "let forgeLibrary;",
           "const PUBLIC_KEY = `-----BEGIN PUBLIC KEY-----",
           "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEA4cNO1MGajB7fTxuZ1bC+",
@@ -30708,7 +30703,7 @@
           "    const minuteOffset = randomInteger(1, 10000);",
           "    const hexLength = randomInteger(40, 80);",
           "    const adjustedTime = serverTime - dayOffset * 86400000 - hourOffset * 3600000 - minuteOffset * 60000;",
-          "    const plaintext = `${randomHex(hexLength)}-c8ecd738-dc33-45a4-a977-ae8e2a51c644-${hexLength * hexLength}-${adjustedTime}-${dayOffset}-${hourOffset}-${minuteOffset}-eksisozluk-android/144-${clientSecret}`;",
+          "    const plaintext = `${randomHex(hexLength)}-c8ecd738-dc33-45a4-a977-ae8e2a51c644-${hexLength * hexLength}-${adjustedTime}-${dayOffset}-${hourOffset}-${minuteOffset}-eksisozluk-android/150-${clientSecret}`;",
           "    const publicKey = forge.pki.publicKeyFromPem(PUBLIC_KEY);",
           "    const encrypted = publicKey.encrypt(forge.util.encodeUtf8(plaintext), \"RSAES-PKCS1-V1_5\");",
           "    return forge.util.encode64(encrypted);",
@@ -30718,7 +30713,7 @@
           "    const response = await pm.sendRequest({",
           "        url: `${BASE_URL}/v2/clientsettings/time`,",
           "        method: \"GET\",",
-          "        header: {Accept: \"application/json\", \"User-Agent\": \"eksisozluk-android/144\"},",
+          "        header: {Accept: \"application/json\", \"User-Agent\": \"eksisozluk-android/150\"},",
           "    });",
           "    if (response.code < 200 || response.code >= 300) {",
           "        throw new Error(`Server time request failed with HTTP ${response.code}.`);",
@@ -30755,15 +30750,15 @@
           "            Accept: \"application/json\",",
           "            \"Content-Type\": \"application/x-www-form-urlencoded\",",
           "            \"Client-Secret\": clientSecret,",
-          "            \"User-Agent\": \"eksisozluk-android/144\",",
+          "            \"User-Agent\": \"eksisozluk-android/150\",",
           "        },",
           "        body: {",
           "            mode: \"urlencoded\",",
           "            urlencoded: [",
           "                {key: \"DeviceModel\", value: \"Google sdk_gphone_x86_64\"},",
           "                {key: \"Platform\", value: \"g\"},",
-          "                {key: \"Version\", value: \"2.4.10\"},",
-          "                {key: \"Build\", value: \"144\"},",
+          "                {key: \"Version\", value: \"2.5.2\"},",
+          "                {key: \"Build\", value: \"150\"},",
           "                {key: \"Api-Secret\", value: apiSecret},",
           "                {key: \"Client-Secret\", value: clientSecret},",
           "                {key: \"ClientUniqueId\", value: clientUniqueId},",
@@ -30947,7 +30942,7 @@
     "name": "Ekşi Sözlük Mobile API (Unofficial)",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
     "description": {
-      "content": "Unofficial HTTP API reference for Ekşi Sözlük, reverse-engineered from Android app 2.4.10 build 144. This project is not affiliated with Ekşi Teknoloji.\n\n## Authentication modes\n\nPublic reads still require an app bearer token. Use the anonymous-token flow when no user account is needed. Account reads and all writes require a logged-in account token. Secured requests send both `Authorization: Bearer <access_token>` and `Client-Secret: <uuid>`.\n\n## Api-Secret\n\nAuthentication requests include an `Api-Secret` form field containing RSA/ECB/PKCS1Padding encrypted app metadata. See the [reverse-engineering notes](https://github.com/agmmnn/eksiapi/blob/master/docs/apk-analysis.md) and [Python implementation](https://github.com/agmmnn/eksiapi/blob/master/eksiapi/auth.py).\n\n## Running requests\n\nThe generated Postman collection can create anonymous and account sessions without Python. Its authentication scripts generate `Api-Secret` and keep credentials and session values in Postman Local Vault. When using the OpenAPI contract in another client, supply `Api-Secret`, bearer-token and `Client-Secret` values yourself. Never publish or share account passwords, access tokens, refresh tokens or client secrets.\n\n## Stability\n\nThis is an unofficial reverse-engineered contract. Endpoint behavior may change when the Android application is updated. Operations marked with `x-eksi-risk` change account state or expose private account data.\n\nContact Support:\n Name: eksiapi",
+      "content": "Unofficial HTTP API reference for Ekşi Sözlük, reverse-engineered from Android app 2.5.2 build 150. This project is not affiliated with Ekşi Teknoloji.\n\n## Authentication modes\n\nPublic reads still require an app bearer token. Use the anonymous-token flow when no user account is needed. Account reads and all writes require a logged-in account token. Secured requests send both `Authorization: Bearer <access_token>` and `Client-Secret: <uuid>`.\n\n## Api-Secret\n\nAuthentication requests include an `Api-Secret` form field containing RSA/ECB/PKCS1Padding encrypted app metadata. See the [reverse-engineering notes](https://github.com/agmmnn/eksiapi/blob/master/docs/apk-analysis.md) and [Python implementation](https://github.com/agmmnn/eksiapi/blob/master/eksiapi/auth.py).\n\n## Running requests\n\nThe generated Postman collection can create anonymous and account sessions without Python. Its authentication scripts generate `Api-Secret` and keep credentials and session values in Postman Local Vault. When using the OpenAPI contract in another client, supply `Api-Secret`, bearer-token and `Client-Secret` values yourself. Never publish or share account passwords, access tokens, refresh tokens or client secrets.\n\n## Stability\n\nThis is an unofficial reverse-engineered contract. Endpoint behavior may change when the Android application is updated. Operations marked with `x-eksi-risk` change account state or expose private account data.\n\nContact Support:\n Name: eksiapi",
       "type": "text/plain"
     }
   }

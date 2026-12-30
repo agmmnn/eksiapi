@@ -4,7 +4,9 @@ from typing import Any
 
 import pytest
 
+import eksiapi.auth as eksi_auth
 from eksiapi import (
+    AndroidFingerprint,
     EksiApiError,
     EksiAuthenticationError,
     EksiClient,
@@ -42,7 +44,43 @@ class FakeSession:
 
 
 def test_package_exposes_version() -> None:
-    assert __version__ == "1.5.0"
+    assert __version__ == "1.6.0"
+
+
+def test_android_fingerprint_defaults_match_2_5_2() -> None:
+    fingerprint = AndroidFingerprint()
+
+    assert fingerprint.version == "2.5.2"
+    assert fingerprint.build == 150
+    assert fingerprint.user_agent == "eksisozluk-android/150"
+
+
+def test_generate_api_secret_uses_2_5_2_build_in_plaintext(monkeypatch) -> None:
+    captured: dict[str, bytes] = {}
+
+    class CapturingKey:
+        def encrypt(self, data: bytes, _padding: Any) -> bytes:
+            captured["plaintext"] = data
+            return b"ciphertext"
+
+    monkeypatch.setattr(eksi_auth, "_PUBLIC_KEY", CapturingKey())
+
+    secret = eksi_auth.generate_api_secret(1_900_000_000_000, "client-secret")
+
+    assert secret
+    plaintext = captured["plaintext"].decode()
+    assert "-eksisozluk-android/150-client-secret" in plaintext
+    assert eksi_auth.APP_VERSION == "eksisozluk-android/150"
+
+
+def test_auth_form_uses_2_5_2_version_and_build() -> None:
+    client = EksiClient(session=FakeSession())
+
+    body = client._auth_form(1_900_000_000_000, "client-secret")
+
+    assert body["Version"] == "2.5.2"
+    assert body["Build"] == 150
+    assert body["DeviceModel"] == AndroidFingerprint().device_model
 
 
 def test_client_sets_auth_and_timeout() -> None:

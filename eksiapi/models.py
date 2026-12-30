@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import math
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
@@ -13,12 +14,13 @@ T = TypeVar("T")
 
 
 def _pick(data: Mapping[str, Any], *names: str, default: Any = None) -> Any:
-    lowered = {str(key).lower(): value for key, value in data.items()}
     for name in names:
         if name in data:
             return data[name]
-        if name.lower() in lowered:
-            return lowered[name.lower()]
+    lowered_names = tuple(name.lower() for name in names)
+    for key, value in data.items():
+        if str(key).lower() in lowered_names:
+            return value
     return default
 
 
@@ -85,9 +87,10 @@ class RateLimitInfo:
         def number(name: str) -> float | None:
             value = normalized.get(name)
             try:
-                return float(value) if value is not None else None
+                parsed = float(value) if value is not None else None
             except ValueError:
                 return None
+            return parsed if parsed is not None and math.isfinite(parsed) else None
 
         return cls(
             limit=integer("x-ratelimit-limit"),

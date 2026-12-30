@@ -9,8 +9,8 @@ from dataclasses import dataclass
 class AndroidFingerprint:
     """Android client values included in authentication requests."""
 
-    version: str = "2.4.10"
-    build: int = 144
+    version: str = "2.5.2"
+    build: int = 150
     platform: str = "g"
     device_model: str = "Google sdk_gphone_x86_64"
     tls_impersonate: str = "chrome110"

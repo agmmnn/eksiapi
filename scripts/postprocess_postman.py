@@ -176,8 +176,8 @@ def auth_form(grant_type: str) -> list[dict[str, Any]]:
     fields = [
         form_field("DeviceModel", "Google sdk_gphone_x86_64"),
         form_field("Platform", "g"),
-        form_field("Version", "2.4.10"),
-        form_field("Build", "144"),
+        form_field("Version", "2.5.2"),
+        form_field("Build", "150"),
         form_field("Api-Secret", "{{apiSecret}}"),
         form_field("Client-Secret", "{{clientSecret}}"),
         form_field("ClientUniqueId", "{{clientUniqueId}}"),

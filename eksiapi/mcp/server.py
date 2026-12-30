@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import logging
+import math
 import os
 import threading
 import time
@@ -93,6 +94,8 @@ class HumanApproval(BaseModel):
 
 class _Throttle:
     def __init__(self, min_interval: float) -> None:
+        if not math.isfinite(min_interval):
+            raise ValueError("min_interval must be finite")
         if min_interval < 0:
             raise ValueError("min_interval cannot be negative")
         self.min_interval = min_interval
@@ -140,8 +143,11 @@ class EksiService:
             raise RuntimeError("Unexpected error while calling the Ekşi API") from None
 
     def close(self) -> None:
-        if self._client is not None:
-            self._client.close()
+        with self._client_lock:
+            client = self._client
+            self._client = None
+        if client is not None:
+            client.close()
 
 
 def _configured_min_interval() -> float:
@@ -150,6 +156,8 @@ def _configured_min_interval() -> float:
         value = float(raw)
     except ValueError as exc:
         raise ValueError("EKSI_MCP_MIN_INTERVAL must be a number") from exc
+    if not math.isfinite(value):
+        raise ValueError("EKSI_MCP_MIN_INTERVAL must be finite")
     if value < 0:
         raise ValueError("EKSI_MCP_MIN_INTERVAL cannot be negative")
     return value
